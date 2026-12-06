@@ -87,18 +87,29 @@ export default function Highlights() {
           </article>
         ))}
       </div>
-      <div className={`hl-dots ${paused ? 'paused' : ''}`} style={{ '--hl-ms': `${INTERVAL}ms` }}>
-        {HIGHLIGHTS.map((h, i) => (
-          <button
-            key={h.big}
-            className={i === active ? 'on' : ''}
-            aria-label={t.highlights.item(i + 1)}
-            onClick={() => goTo(i)}
-          >
-            {/* some durante a pausa e recomeça do zero quando volta a rodar */}
-            {i === active && !paused && <span className="fill" key={`${active}-${cycle}`} />}
-          </button>
-        ))}
+      {/* Setas + pontinhos. As setas dão a volta (do último vai para o primeiro e vice-versa) */}
+      <div className="hl-controls">
+        <button className="hl-arrow" aria-label={t.highlights.prev} onClick={() => goTo((active - 1 + HIGHLIGHTS.length) % HIGHLIGHTS.length)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+
+        <div className={`hl-dots ${paused ? 'paused' : ''}`} style={{ '--hl-ms': `${INTERVAL}ms` }}>
+          {HIGHLIGHTS.map((h, i) => (
+            <button
+              key={h.big}
+              className={i === active ? 'on' : ''}
+              aria-label={t.highlights.item(i + 1)}
+              onClick={() => goTo(i)}
+            >
+              {/* some durante a pausa e recomeça do zero quando volta a rodar */}
+              {i === active && !paused && <span className="fill" key={`${active}-${cycle}`} />}
+            </button>
+          ))}
+        </div>
+
+        <button className="hl-arrow" aria-label={t.highlights.next} onClick={() => goTo((active + 1) % HIGHLIGHTS.length)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
       </div>
     </section>
   );

@@ -169,7 +169,13 @@ section{padding:140px 0}
 .hl-3 .art{background:radial-gradient(100% 80% at 70% 15%,rgba(111,191,154,.45),transparent 60%),radial-gradient(70% 50% at 10% 20%,rgba(14,59,44,.9),transparent 60%)}
 .hl-4 .art{background:radial-gradient(100% 80% at 75% 15%,rgba(90,28,28,.95),transparent 60%),radial-gradient(70% 50% at 15% 10%,rgba(84,74,63,.6),transparent 60%)}
 .hl-card .big{position:absolute;top:36px;right:44px;font-size:clamp(80px,12vw,160px);font-weight:800;letter-spacing:-.06em;z-index:2;opacity:.95;line-height:1;color:var(--text)}
-.hl-dots{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:20px}
+.hl-controls{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:22px}
+.hl-arrow{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--text);
+  background:rgba(237,227,204,.08);border:1px solid var(--line);transition:background .25s,border-color .25s,transform .25s}
+.hl-arrow:hover{background:rgba(237,227,204,.16);border-color:rgba(111,191,154,.5);transform:scale(1.06)}
+.hl-arrow:active{transform:scale(.95)}
+.hl-arrow svg{width:18px;height:18px}
+.hl-dots{display:flex;justify-content:center;align-items:center;gap:10px}
 .hl-dots button{position:relative;width:8px;height:8px;border-radius:4px;border:0;background:rgba(237,227,204,.25);cursor:pointer;overflow:hidden;transition:width .3s,background .3s}
 .hl-dots button.on{width:36px;background:rgba(237,227,204,.25)}
 /* barrinha que enche em 3 s no ponto ativo */

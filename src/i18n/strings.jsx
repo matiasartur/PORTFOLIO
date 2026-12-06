@@ -24,6 +24,8 @@ export const STRINGS = {
     highlights: {
       head: 'Get the highlights.',
       item: n => `Highlight ${n}`,
+      prev: 'Previous highlight',
+      next: 'Next highlight',
       cards: [
         { big: 'MTS', grad: true, title: 'Founder of MTS Studio.', text: 'A digital studio built to turn ideas into websites and experiences that impress.' },
         { big: '{ }', title: 'Fullstack, end to end.', text: 'React, Angular and Node every day. From layout to back end, every layer built with care.' },
@@ -124,6 +126,8 @@ export const STRINGS = {
     highlights: {
       head: 'Conheça os destaques.',
       item: n => `Destaque ${n}`,
+      prev: 'Destaque anterior',
+      next: 'Próximo destaque',
       cards: [
         { big: 'MTS', grad: true, title: 'Fundador da MTS Studio.', text: 'Um estúdio digital criado para transformar ideias em sites e experiências que impressionam.' },
         { big: '{ }', title: 'Fullstack de ponta a ponta.', text: 'React, Angular e Node no dia a dia. Do layout ao back-end, cada camada pensada com cuidado.' },
