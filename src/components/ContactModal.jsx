@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { CONTACT } from '../data/profile.js';
+import { useLang } from '../i18n/LangContext.jsx';
 
 // Lista de contatos (reaproveitada na janela e na seção de contato)
 export function ContactList() {
+  const { t } = useLang();
+  const wa = `${CONTACT.whatsapp}?text=${encodeURIComponent(t.contact.whatsappText)}`;
   const items = [
-    { icon: <PhoneIcon />, label: 'WhatsApp', value: 'Send me a message', href: CONTACT.whatsapp, external: true },
+    { icon: <PhoneIcon />, label: 'WhatsApp', value: t.contact.whatsapp, href: wa, external: true },
     { icon: <MailIcon />, label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
     { icon: <LinkedInIcon />, label: 'LinkedIn', value: 'Artur Matias', href: CONTACT.linkedin, external: true },
   ];
@@ -28,6 +31,7 @@ export function ContactList() {
 
 // Janela que abre ao clicar em "Hire me"
 export default function ContactModal({ open, onClose }) {
+  const { t } = useLang();
   const dialogRef = useRef(null);
   const [copied, setCopied] = useState(false);
 
@@ -56,13 +60,13 @@ export default function ContactModal({ open, onClose }) {
       onClick={e => { if (e.target === dialogRef.current) onClose(); }} // clique fora fecha
     >
       <div className="cm-box">
-        <button className="cm-close" onClick={onClose} aria-label="Close">×</button>
-        <span className="cm-chip">Let's work together</span>
-        <h3 id="contact-title">Get in touch.</h3>
-        <p>Pick the channel you prefer. I usually reply within a day.</p>
+        <button className="cm-close" onClick={onClose} aria-label={t.contact.close}>×</button>
+        <span className="cm-chip">{t.contact.chip}</span>
+        <h3 id="contact-title">{t.contact.modalTitle}</h3>
+        <p>{t.contact.modalSub}</p>
         <ContactList />
         <div className="cm-copy">
-          <button className="btn ghost sm" onClick={copyEmail}>{copied ? 'Copied! ✓' : 'Copy email'}</button>
+          <button className="btn ghost sm" onClick={copyEmail}>{copied ? t.contact.copied : t.contact.copy}</button>
         </div>
       </div>
     </dialog>

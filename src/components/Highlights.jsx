@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Reveal from './Reveal.jsx';
-import { HIGHLIGHTS } from '../data/profile.js';
+import { useLang } from '../i18n/LangContext.jsx';
 
 const INTERVAL = 3000; // 3 segundos em cada card
 
 export default function Highlights() {
+  const { t } = useLang();
+  const HIGHLIGHTS = t.highlights.cards;
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
   const [active, setActive] = useState(0);
@@ -66,7 +68,7 @@ export default function Highlights() {
   return (
     <section className="highlights" id="destaques" ref={sectionRef}>
       <div className="wrap">
-        <Reveal as="h2" className="section-head">Get the highlights.</Reveal>
+        <Reveal as="h2" className="section-head">{t.highlights.head}</Reveal>
       </div>
       <div
         className="hl-track"
@@ -77,7 +79,7 @@ export default function Highlights() {
         onTouchEnd={() => setTimeout(() => setHovered(false), 1500)}
       >
         {HIGHLIGHTS.map((h, i) => (
-          <article key={h.title} className={`hl-card hl-${i + 1} ${i === active ? 'on' : ''}`}>
+          <article key={h.big} className={`hl-card hl-${i + 1} ${i === active ? 'on' : ''}`}>
             <div className="art" />
             <div className={`big ${h.grad ? 'grad' : ''}`}>{h.big}</div>
             <h3>{h.title}</h3>
@@ -88,9 +90,9 @@ export default function Highlights() {
       <div className={`hl-dots ${paused ? 'paused' : ''}`} style={{ '--hl-ms': `${INTERVAL}ms` }}>
         {HIGHLIGHTS.map((h, i) => (
           <button
-            key={h.title}
+            key={h.big}
             className={i === active ? 'on' : ''}
-            aria-label={`Highlight ${i + 1}`}
+            aria-label={t.highlights.item(i + 1)}
             onClick={() => goTo(i)}
           >
             {/* some durante a pausa e recomeça do zero quando volta a rodar */}
