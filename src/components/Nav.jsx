@@ -1,23 +1,20 @@
-const LINKS = [
-  ['#destaques', 'Highlights'],
-  ['#sobre', 'About'],
-  ['#mts', 'MTS Studio'],
-  ['#stack', 'Stack'],
-  ['#repos', 'Repositories'],
-  ['#contato', 'Contact'],
-];
+import { useLang, LangToggle } from '../i18n/LangContext.jsx';
 
 export default function Nav({ onHire }) {
+  const { t } = useLang();
   return (
     <>
       <nav className="globalnav">
         <div className="wrap">
           <a href="#top" className="logo">Artur<b>.</b></a>
-          <ul>
-            {LINKS.map(([href, label]) => (
-              <li key={href}><a href={href}>{label}</a></li>
-            ))}
-          </ul>
+          <div className="globalnav-right">
+            <ul>
+              {t.nav.links.map(([href, label]) => (
+                <li key={href}><a href={href}>{label}</a></li>
+              ))}
+            </ul>
+            <LangToggle />
+          </div>
         </div>
       </nav>
 
@@ -25,9 +22,9 @@ export default function Nav({ onHire }) {
         <div className="wrap">
           <h2>Artur Matias</h2>
           <div className="right">
-            <a className="link" href="#sobre">Overview</a>
-            <a className="link" href="#repos">Projects</a>
-            <button className="btn sm" onClick={onHire}>Hire me</button>
+            <a className="link" href="#sobre">{t.nav.overview}</a>
+            <a className="link" href="#repos">{t.nav.projects}</a>
+            <button className="btn sm" onClick={onHire}>{t.nav.hire}</button>
           </div>
         </div>
       </div>
