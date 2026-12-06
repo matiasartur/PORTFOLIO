@@ -6,7 +6,7 @@ export default function Stack() {
     <section id="stack" style={{ background: 'var(--bg-2)' }}>
       <div className="wrap">
         <Reveal as="h2" className="section-head">
-          Stack. <span>As ferramentas por trás de tudo.</span>
+          Stack. <span>The tools behind it all.</span>
         </Reveal>
         <Reveal className="stack-list">
           {STACK.map(([name, color]) => (

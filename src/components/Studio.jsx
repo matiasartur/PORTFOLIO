@@ -14,14 +14,14 @@ export default function Studio() {
     <section className="studio" id="mts">
       <div className="grid-bg" />
       <div className="wrap">
-        <Reveal as="span" className="chip">Minha empresa</Reveal>
+        <Reveal as="span" className="chip">My company</Reveal>
         <Reveal as="h2" className="split" aria-label="MTS Studio.">
           {split('MTS', 0, 'grad')}
           {split(' Studio.', 3)}
         </Reveal>
         <Reveal as="p" className="lead">
-          Um estúdio de desenvolvimento web focado em criar sites modernos, rápidos e memoráveis para marcas que
-          querem se destacar.
+          A web development studio focused on building modern, fast and memorable websites for brands that
+          want to stand out.
         </Reveal>
 
         {/* Linha do processo: um ponto de luz percorre as 3 etapas e acende cada uma */}
@@ -46,8 +46,8 @@ export default function Studio() {
         </div>
 
         <Reveal className="ctas">
-          <a className="btn" href={MTS_URL} target="_blank" rel="noopener noreferrer">Visitar mtsstudio.io</a>
-          <a className="btn ghost" href={`${GITHUB_URL}/MTS_Studio`} target="_blank" rel="noopener noreferrer">Ver código</a>
+          <a className="btn" href={MTS_URL} target="_blank" rel="noopener noreferrer">Visit mtsstudio.io</a>
+          <a className="btn ghost" href={`${GITHUB_URL}/MTS_Studio`} target="_blank" rel="noopener noreferrer">View code</a>
         </Reveal>
       </div>
     </section>

@@ -2,8 +2,8 @@ export default function Footer() {
   return (
     <footer>
       <div className="wrap">
-        <span>Copyright © {new Date().getFullYear()} Artur Matias · MTS Studio. Todos os direitos reservados.</span>
-        <span><a href="#top">Voltar ao topo ↑</a></span>
+        <span>Copyright © {new Date().getFullYear()} Artur Matias · MTS Studio. All rights reserved.</span>
+        <span><a href="#top">Back to top ↑</a></span>
       </div>
     </footer>
   );

@@ -6,30 +6,30 @@ export default function About({ repoCount }) {
     <section id="sobre">
       <div className="wrap">
         <Reveal as="h2" className="section-head">
-          Sobre mim. <span>Código com propósito, design com atitude.</span>
+          About me. <span>Code with purpose, design with attitude.</span>
         </Reveal>
 
         <div className="about-grid">
           <Reveal className="tile about-code">
-            <span className="badge">👋 Olá, eu sou o Artur</span>
+            <span className="badge">👋 Hi, I'm Artur</span>
             <CodeWindow />
           </Reveal>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
             <Reveal className="tile">
-              <h4>Quem sou</h4>
+              <h4>Who I am</h4>
               <p>
-                Sou <strong>Artur Matias</strong>, desenvolvedor <strong>fullstack</strong> apaixonado por código,
-                novas tecnologias e desafios. Trabalho com <strong>React, Angular e Node.js</strong> no front e no
-                back, e tenho uma base forte em <strong>Java</strong> construída na faculdade.
+                I'm <strong>Artur Matias</strong>, a <strong>fullstack</strong> developer passionate about code, new
+                technologies and challenges. I work with <strong>React, Angular and Node.js</strong> on the front and
+                back end, backed by a strong foundation in <strong>Java</strong>.
               </p>
             </Reveal>
             <Reveal className="tile">
-              <h4>O que me move</h4>
+              <h4>What drives me</h4>
               <p>
-                Acredito que um bom site não é só bonito: ele é rápido, claro e resolve o problema de quem usa. Foi
-                com essa ideia que fundei a <strong>MTS Studio</strong>, onde transformo ideias em produtos digitais
-                com acabamento de primeira.
+                I believe a great website isn't just beautiful: it's fast, clear and solves the user's problem. That's
+                why I founded <strong>MTS Studio</strong>, where I turn ideas into digital products with a premium
+                finish.
               </p>
             </Reveal>
           </div>
@@ -37,9 +37,9 @@ export default function About({ repoCount }) {
 
         <Reveal className="tile" style={{ marginTop: 24 }}>
           <div className="stats">
-            <div className="stat"><div className="n grad">{repoCount}</div><div className="l">Repositórios públicos</div></div>
-            <div className="stat"><div className="n">3+</div><div className="l">Frameworks no dia a dia</div></div>
-            <div className="stat"><div className="n">1</div><div className="l">Estúdio fundado</div></div>
+            <div className="stat"><div className="n grad">{repoCount}</div><div className="l">Public repositories</div></div>
+            <div className="stat"><div className="n">3+</div><div className="l">Frameworks I use daily</div></div>
+            <div className="stat"><div className="n">1</div><div className="l">Studio founded</div></div>
           </div>
         </Reveal>
       </div>

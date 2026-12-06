@@ -1,20 +1,29 @@
 // Dados do portfólio — edite aqui para mudar textos, links e repositórios.
+// Os textos do site estão em inglês.
 
 export const GITHUB_USER = 'matiasartur';
 export const MTS_URL = 'https://mtsstudio.io/';
 export const GITHUB_URL = `https://github.com/${GITHUB_USER}`;
 
+// Contato (usado na janela "Hire me" e na seção de contato)
+export const CONTACT = {
+  // só o link de mensagem direta (o número não aparece no site)
+  whatsapp: 'https://wa.me/5561992160707?text=Hi%20Artur!%20I%20saw%20your%20portfolio.',
+  email: 'arturmatias0505@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/artur-matias-406a78275/',
+};
+
 export const HIGHLIGHTS = [
-  { big: 'MTS', grad: true, title: 'Fundador da MTS Studio.', text: 'Um estúdio digital criado para transformar ideias em sites e experiências que impressionam.' },
-  { big: '{ }', title: 'Fullstack de ponta a ponta.', text: 'React, Angular e Node no dia a dia. Do layout ao back-end, cada camada pensada com cuidado.' },
-  { big: '3D', title: 'Interfaces que ganham vida.', text: 'Animações, efeitos 3D e microinterações que fazem o visitante querer rolar a página de novo.' },
-  { big: 'Java', title: 'Base sólida em engenharia.', text: 'Sistemas de gestão em Java desenvolvidos na faculdade, com foco em orientação a objetos e boas práticas.' },
+  { big: 'MTS', grad: true, title: 'Founder of MTS Studio.', text: 'A digital studio built to turn ideas into websites and experiences that impress.' },
+  { big: '{ }', title: 'Fullstack, end to end.', text: 'React, Angular and Node every day. From layout to back end, every layer built with care.' },
+  { big: '3D', title: 'Interfaces that come alive.', text: 'Animations, 3D effects and micro-interactions that make visitors want to scroll again.' },
+  { big: 'Java', title: 'Solid engineering foundation.', text: 'Management systems built in Java, focused on object-oriented design and good practices.' },
 ];
 
 export const STUDIO_CARDS = [
-  { icon: '✦', title: 'Design', text: 'Interfaces limpas e elegantes, com animações e detalhes que valorizam a sua marca.' },
-  { icon: '</>', title: 'Desenvolvimento', text: 'Sites e aplicações fullstack, responsivos e otimizados para qualquer tela.' },
-  { icon: '◎', title: 'Experiência', text: 'Do primeiro esboço até o site no ar, com atenção a cada etapa do projeto.' },
+  { icon: '✦', title: 'Design', text: 'Clean, elegant interfaces with animations and details that elevate your brand.' },
+  { icon: '</>', title: 'Development', text: 'Fullstack websites and applications, responsive and optimized for every screen.' },
+  { icon: '◎', title: 'Experience', text: 'From the first sketch to the live website, with attention to every step of the project.' },
 ];
 
 // Cores dos pontinhos e etiquetas: tons claros da paleta (esmeralda, creme, bordô, areia)
@@ -30,17 +39,18 @@ export const LANG_COLORS = {
   JavaScript: CREAM, TypeScript: SAND, Java: BORDO, CSS: EMERALD, HTML: CREAM, Python: SAND,
 };
 
-// Descrições e links extras para repositórios sem descrição no GitHub
+// Descrições em inglês e links extras dos repositórios.
+// Têm prioridade sobre a descrição do GitHub (que está em português).
 export const REPO_EXTRA = {
-  MTS_Studio: { desc: 'Site oficial da MTS Studio, meu estúdio de desenvolvimento web.', demo: 'https://mtsstudio.io/', featured: true },
-  'Site-3d-MTSCODE': { desc: 'Site com elementos 3D e animações imersivas.', demo: 'https://matiasartur.github.io/Site-3d-MTSCODE/' },
-  PousadaSoleMar: { desc: 'Sistema de gestão para pousada em Java — projeto de conclusão da matéria LPII.' },
-  TrabalhoRoberHotel: { desc: 'Sistema de gestão hoteleira em Java — projeto de conclusão da matéria LPII.' },
-  hotelRober: { desc: 'Sistema de hotel em Java desenvolvido com apoio de IA (Claude).' },
-  'Conversor-Real-Dolar-Euro': { desc: 'Conversor de moedas: Real para Dólar e Euro.', demo: 'https://matiasartur.github.io/Conversor-Real-Dolar-Euro/' },
-  randomizador: { desc: 'Gerador de números aleatórios com interface simples e direta.', demo: 'https://matiasartur.github.io/randomizador/' },
-  'easy-shopping': { desc: 'Landing page de e-commerce responsiva.', demo: 'https://matiasartur.github.io/easy-shopping/' },
-  'aniversario-alvaro': { desc: 'Página comemorativa de aniversário personalizada.' },
+  MTS_Studio: { desc: 'Official website of MTS Studio, my web development studio.', demo: 'https://mtsstudio.io/', featured: true },
+  'Site-3d-MTSCODE': { desc: 'Website with 3D elements and immersive animations.', demo: 'https://matiasartur.github.io/Site-3d-MTSCODE/' },
+  PousadaSoleMar: { desc: 'Inn management system built in Java.' },
+  TrabalhoRoberHotel: { desc: 'Hotel management system built in Java.' },
+  hotelRober: { desc: 'Hotel system in Java, built with AI assistance (Claude).' },
+  'Conversor-Real-Dolar-Euro': { desc: 'Currency converter: Brazilian Real to Dollar and Euro.', demo: 'https://matiasartur.github.io/Conversor-Real-Dolar-Euro/' },
+  randomizador: { desc: 'Random number generator with a simple, straightforward interface.', demo: 'https://matiasartur.github.io/randomizador/' },
+  'easy-shopping': { desc: 'Responsive e-commerce landing page.', demo: 'https://matiasartur.github.io/easy-shopping/' },
+  'aniversario-alvaro': { desc: 'Personalized birthday celebration page.' },
 };
 
 export const HIDDEN_REPOS = new Set([GITHUB_USER]); // esconde o repositório de perfil

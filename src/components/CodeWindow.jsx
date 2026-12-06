@@ -3,13 +3,13 @@ import { useEffect, useRef, useState } from 'react';
 // Linhas do "código" — cada trecho tem um tipo para a cor (syntax highlight)
 const CODE = [
   [['k', 'const '], ['v', 'artur'], ['p', ' = {']],
-  [['p', '  '], ['a', 'nome'], ['p', ': '], ['s', "'Artur Matias'"], ['p', ',']],
-  [['p', '  '], ['a', 'cargo'], ['p', ': '], ['s', "'Dev Fullstack'"], ['p', ',']],
-  [['p', '  '], ['a', 'empresa'], ['p', ': '], ['s', "'MTS Studio'"], ['p', ',']],
+  [['p', '  '], ['a', 'name'], ['p', ': '], ['s', "'Artur Matias'"], ['p', ',']],
+  [['p', '  '], ['a', 'role'], ['p', ': '], ['s', "'Fullstack Developer'"], ['p', ',']],
+  [['p', '  '], ['a', 'company'], ['p', ': '], ['s', "'MTS Studio'"], ['p', ',']],
   [['p', '  '], ['a', 'stack'], ['p', ': ['], ['s', "'React'"], ['p', ', '], ['s', "'Angular'"], ['p', ', '], ['s', "'Node'"], ['p', ', '], ['s', "'Java'"], ['p', '],']],
-  [['p', '  '], ['a', 'paixao'], ['p', ': '], ['s', "'código, tecnologia e desafios'"], ['p', ',']],
-  [['p', '  '], ['f', 'criar'], ['p', '(ideia) {']],
-  [['p', '    '], ['k', 'return '], ['v', 'ideia'], ['p', '.'], ['f', 'emSite'], ['p', '({ '], ['a', 'rapido'], ['p', ': '], ['n', 'true'], ['p', ', '], ['a', 'bonito'], ['p', ': '], ['n', 'true'], ['p', ' });']],
+  [['p', '  '], ['a', 'passion'], ['p', ': '], ['s', "'code, technology & challenges'"], ['p', ',']],
+  [['p', '  '], ['f', 'build'], ['p', '(idea) {']],
+  [['p', '    '], ['k', 'return '], ['v', 'idea'], ['p', '.'], ['f', 'toWebsite'], ['p', '({ '], ['a', 'fast'], ['p', ': '], ['n', 'true'], ['p', ', '], ['a', 'beautiful'], ['p', ': '], ['n', 'true'], ['p', ' });']],
   [['p', '  }']],
   [['p', '};']],
 ];

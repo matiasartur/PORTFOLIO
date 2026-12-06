@@ -66,7 +66,7 @@ export default function Highlights() {
   return (
     <section className="highlights" id="destaques" ref={sectionRef}>
       <div className="wrap">
-        <Reveal as="h2" className="section-head">Conheça os destaques.</Reveal>
+        <Reveal as="h2" className="section-head">Get the highlights.</Reveal>
       </div>
       <div
         className="hl-track"
@@ -90,7 +90,7 @@ export default function Highlights() {
           <button
             key={h.title}
             className={i === active ? 'on' : ''}
-            aria-label={`Destaque ${i + 1}`}
+            aria-label={`Highlight ${i + 1}`}
             onClick={() => goTo(i)}
           >
             {/* some durante a pausa e recomeça do zero quando volta a rodar */}
