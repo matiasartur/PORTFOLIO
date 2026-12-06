@@ -1,13 +1,13 @@
 const LINKS = [
-  ['#destaques', 'Destaques'],
-  ['#sobre', 'Sobre'],
+  ['#destaques', 'Highlights'],
+  ['#sobre', 'About'],
   ['#mts', 'MTS Studio'],
   ['#stack', 'Stack'],
-  ['#repos', 'Repositórios'],
-  ['#contato', 'Contato'],
+  ['#repos', 'Repositories'],
+  ['#contato', 'Contact'],
 ];
 
-export default function Nav() {
+export default function Nav({ onHire }) {
   return (
     <>
       <nav className="globalnav">
@@ -25,9 +25,9 @@ export default function Nav() {
         <div className="wrap">
           <h2>Artur Matias</h2>
           <div className="right">
-            <a className="link" href="#sobre">Visão geral</a>
-            <a className="link" href="#repos">Projetos</a>
-            <a className="btn sm" href="#contato">Contratar</a>
+            <a className="link" href="#sobre">Overview</a>
+            <a className="link" href="#repos">Projects</a>
+            <button className="btn sm" onClick={onHire}>Hire me</button>
           </div>
         </div>
       </div>

@@ -1,0 +1,92 @@
+import { useEffect, useRef, useState } from 'react';
+import { CONTACT } from '../data/profile.js';
+
+// Lista de contatos (reaproveitada na janela e na seção de contato)
+export function ContactList() {
+  const items = [
+    { icon: <PhoneIcon />, label: 'WhatsApp', value: 'Send me a message', href: CONTACT.whatsapp, external: true },
+    { icon: <MailIcon />, label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+    { icon: <LinkedInIcon />, label: 'LinkedIn', value: 'Artur Matias', href: CONTACT.linkedin, external: true },
+  ];
+  return (
+    <ul className="contact-list">
+      {items.map(it => (
+        <li key={it.label}>
+          <a href={it.href} {...(it.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            <span className="ci-icon">{it.icon}</span>
+            <span className="ci-text">
+              <span className="ci-label">{it.label}</span>
+              <span className="ci-value">{it.value}</span>
+            </span>
+            <span className="ci-arrow">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Janela que abre ao clicar em "Hire me"
+export default function ContactModal({ open, onClose }) {
+  const dialogRef = useRef(null);
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${CONTACT.email}`; // sem acesso à área de transferência: abre o e-mail
+    }
+  };
+
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="contact-modal"
+      aria-labelledby="contact-title"
+      onClose={onClose}
+      onClick={e => { if (e.target === dialogRef.current) onClose(); }} // clique fora fecha
+    >
+      <div className="cm-box">
+        <button className="cm-close" onClick={onClose} aria-label="Close">×</button>
+        <span className="cm-chip">Let's work together</span>
+        <h3 id="contact-title">Get in touch.</h3>
+        <p>Pick the channel you prefer. I usually reply within a day.</p>
+        <ContactList />
+        <div className="cm-copy">
+          <button className="btn ghost sm" onClick={copyEmail}>{copied ? 'Copied! ✓' : 'Copy email'}</button>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" />
+    </svg>
+  );
+}
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6 8.5 7 8.5-7" />
+    </svg>
+  );
+}
+function LinkedInIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5Z" />
+    </svg>
+  );
+}
