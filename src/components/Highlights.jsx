@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Reveal from './Reveal.jsx';
+import HighlightVisual from './HighlightVisuals.jsx';
 import { useLang } from '../i18n/LangContext.jsx';
 
-const INTERVAL = 3000;
+const INTERVAL = 5000;
+
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function ArrowIcon({ path }) {
   return (
@@ -33,8 +36,7 @@ export default function Highlights() {
     const track = trackRef.current;
     const card = track.children[i];
     const left = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    track.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
+    track.scrollTo({ left, behavior: reducedMotion() ? 'auto' : 'smooth' });
     setActive(i);
     setCycle(c => c + 1);
   }, []);
@@ -90,6 +92,26 @@ export default function Highlights() {
     return () => clearTimeout(id);
   }, [active, cycle, paused, goTo]);
 
+  const onCardMove = e => {
+    const card = e.currentTarget;
+    if (e.pointerType !== 'mouse' || reducedMotion() || !card.classList.contains('on')) return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+    card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    card.style.setProperty('--px', ((x - 0.5) * 2).toFixed(3));
+    card.style.setProperty('--py', ((y - 0.5) * 2).toFixed(3));
+    card.dataset.tilt = '';
+  };
+
+  const onCardLeave = e => {
+    const card = e.currentTarget;
+    delete card.dataset.tilt;
+    card.style.removeProperty('--px');
+    card.style.removeProperty('--py');
+  };
+
   const goPrev = () => goTo((active - 1 + HIGHLIGHTS.length) % HIGHLIGHTS.length);
   const goNext = () => goTo((active + 1) % HIGHLIGHTS.length);
 
@@ -110,8 +132,14 @@ export default function Highlights() {
         onTouchEnd={() => setTimeout(() => setHovered(false), 1500)}
       >
         {HIGHLIGHTS.map((h, i) => (
-          <article key={h.big} className={`hl-card hl-${i + 1} ${i === active ? 'on' : ''}`}>
+          <article
+            key={h.big}
+            className={`hl-card hl-${i + 1} ${i === active ? 'on' : ''}`}
+            onPointerMove={onCardMove}
+            onPointerLeave={onCardLeave}
+          >
             <div className="art" />
+            <HighlightVisual index={i} />
             <div className={`big ${h.grad ? 'grad' : ''}`}>{h.big}</div>
             <h3>{h.title}</h3>
             <p>{h.text}</p>
