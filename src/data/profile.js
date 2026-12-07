@@ -45,10 +45,7 @@ export const REPO_EXTRA = {
   PORTFOLIO: { title: 'Portfólio' },
   TrabalhoRoberHotel: {},
   hotelRober: {},
-  Conversor: {
-    title: 'Conversor Real Dólar Euro',
-    demo: 'https://matiasartur.github.io/Conversor/',
-  },
+  Conversor: { demo: 'https://matiasartur.github.io/Conversor/' },
   randomizador: { demo: 'https://matiasartur.github.io/randomizador/' },
   'easy-shopping': { demo: 'https://matiasartur.github.io/easy-shopping/' },
   'aniversario-alvaro': { title: 'Aniversário Álvaro' },
