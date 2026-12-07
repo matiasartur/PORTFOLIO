@@ -42,6 +42,7 @@ export const REPO_EXTRA = {
     demo: 'https://matiasartur.github.io/Site-3d-MTSCODE/',
   },
   PousadaSoleMar: { title: 'Pousada Sol e Mar' },
+  PORTFOLIO: { title: 'Portfólio' },
   TrabalhoRoberHotel: {},
   hotelRober: {},
   'Conversor-Real-Dolar-Euro': {
