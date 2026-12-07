@@ -1152,8 +1152,18 @@ section {
 }
 
 @media (max-width: 900px) {
-  .hl-visual {
+  .hl-card .big {
     display: none;
+  }
+
+  .hl-visual {
+    top: 34px;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    translate: -50% 0;
+    scale: .95;
+    transform-origin: top center;
   }
 
   .hl-card h3,
