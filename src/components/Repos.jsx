@@ -5,7 +5,14 @@ import { useLang } from '../i18n/LangContext.jsx';
 
 const ALL = '__all__';
 
-const prettyName = name => name.replace(/[-_]/g, ' ');
+const prettyName = name =>
+  REPO_EXTRA[name]?.title ||
+  name
+    .replace(/[-_]+/g, ' ')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 
 const fmtDate = (date, locale) =>
   new Date(date).toLocaleDateString(locale, { month: 'short', year: 'numeric' });

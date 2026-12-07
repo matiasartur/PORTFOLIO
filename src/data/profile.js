@@ -37,8 +37,11 @@ export const LANG_COLORS = {
 
 export const REPO_EXTRA = {
   MTS_Studio: { demo: 'https://mtsstudio.io/', featured: true },
-  'Site-3d-MTSCODE': { demo: 'https://matiasartur.github.io/Site-3d-MTSCODE/' },
-  PousadaSoleMar: {},
+  'Site-3d-MTSCODE': {
+    title: 'Site 3D MTSCODE',
+    demo: 'https://matiasartur.github.io/Site-3d-MTSCODE/',
+  },
+  PousadaSoleMar: { title: 'Pousada Sol e Mar' },
   TrabalhoRoberHotel: {},
   hotelRober: {},
   'Conversor-Real-Dolar-Euro': { demo: 'https://matiasartur.github.io/Conversor-Real-Dolar-Euro/' },
