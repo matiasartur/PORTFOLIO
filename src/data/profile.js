@@ -5,7 +5,7 @@ export const GITHUB_URL = `https://github.com/${GITHUB_USER}`;
 export const CONTACT = {
   whatsapp: 'https://wa.me/5561992160707',
   email: 'arturmatias0505@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/artur-matias-406a78275/',
+  linkedin: 'https://www.linkedin.com/in/matiasartur/',
 };
 
 const EMERALD = '#6FBF9A';
