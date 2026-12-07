@@ -44,10 +44,13 @@ export const REPO_EXTRA = {
   PousadaSoleMar: { title: 'Pousada Sol e Mar' },
   TrabalhoRoberHotel: {},
   hotelRober: {},
-  'Conversor-Real-Dolar-Euro': { demo: 'https://matiasartur.github.io/Conversor-Real-Dolar-Euro/' },
+  'Conversor-Real-Dolar-Euro': {
+    title: 'Conversor Real Dólar Euro',
+    demo: 'https://matiasartur.github.io/Conversor-Real-Dolar-Euro/',
+  },
   randomizador: { demo: 'https://matiasartur.github.io/randomizador/' },
   'easy-shopping': { demo: 'https://matiasartur.github.io/easy-shopping/' },
-  'aniversario-alvaro': {},
+  'aniversario-alvaro': { title: 'Aniversário Álvaro' },
 };
 
 export const HIDDEN_REPOS = new Set([GITHUB_USER]);
