@@ -125,10 +125,8 @@ export const STRINGS = {
       all: 'All',
       project: 'Project',
       personal: 'Personal project.',
-      updated: 'Updated',
       code: 'Code ›',
       live: 'Live demo ›',
-      dateLocale: 'en-US',
       desc: {
         MTS_Studio: 'Official website of MTS Studio, my web development studio.',
         'Site-3d-MTSCODE': 'Website with 3D elements and immersive animations.',
@@ -291,10 +289,8 @@ export const STRINGS = {
       all: 'Todos',
       project: 'Projeto',
       personal: 'Projeto pessoal.',
-      updated: 'Atualizado em',
       code: 'Código ›',
       live: 'Ver ao vivo ›',
-      dateLocale: 'pt-BR',
       desc: {
         MTS_Studio: 'Site oficial da MTS Studio, meu estúdio de desenvolvimento web.',
         'Site-3d-MTSCODE': 'Site com elementos 3D e animações imersivas.',

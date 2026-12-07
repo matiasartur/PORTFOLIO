@@ -14,9 +14,6 @@ const prettyName = name =>
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 
-const fmtDate = (date, locale) =>
-  new Date(date).toLocaleDateString(locale, { month: 'short', year: 'numeric' });
-
 const centerInBar = button => {
   const bar = button.parentElement;
   const left = button.offsetLeft - (bar.clientWidth - button.offsetWidth) / 2;
@@ -43,9 +40,6 @@ function RepoCard({ repo, featured }) {
 
       <div className="meta">
         <span>★ {repo.stargazers_count}</span>
-        <span>
-          {r.updated} {fmtDate(repo.pushed_at, r.dateLocale)}
-        </span>
       </div>
 
       <div className="links">
