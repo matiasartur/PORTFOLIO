@@ -20,6 +20,7 @@ export const STACK = [
   ['JavaScript', CREAM],
   ['TypeScript', SAND],
   ['Java', BORDO],
+  ['Python', SAND],
   ['HTML5', CREAM],
   ['CSS3', EMERALD],
   ['Git & GitHub', SAND],
