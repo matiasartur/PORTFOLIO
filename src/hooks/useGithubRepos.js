@@ -5,9 +5,15 @@ const REPOS_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=10
 
 const isFeatured = repo => (REPO_EXTRA[repo.name]?.featured ? 1 : 0);
 
+const applyLanguageOverride = repo => {
+  const language = REPO_EXTRA[repo.name]?.language;
+  return language ? { ...repo, language } : repo;
+};
+
 const prepare = data =>
   data
     .filter(r => !r.fork && !r.private && !HIDDEN_REPOS.has(r.name))
+    .map(applyLanguageOverride)
     .sort((a, b) => isFeatured(b) - isFeatured(a) || new Date(b.pushed_at) - new Date(a.pushed_at));
 
 export function useGithubRepos() {

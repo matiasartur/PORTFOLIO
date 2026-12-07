@@ -50,6 +50,7 @@ export const REPO_EXTRA = {
   randomizador: { demo: 'https://matiasartur.github.io/randomizador/' },
   'easy-shopping': { demo: 'https://matiasartur.github.io/easy-shopping/' },
   'aniversario-alvaro': { title: 'Aniversário Álvaro' },
+  'Vagas-TI': { title: 'Vagas TI', language: 'Python' },
 };
 
 export const HIDDEN_REPOS = new Set([GITHUB_USER]);
@@ -63,6 +64,7 @@ const repo = (name, language, stars, pushedAt) => ({
 });
 
 export const FALLBACK_REPOS = [
+  repo('Vagas-TI', 'Python', 1, '2026-12-07'),
   repo('MTS_Studio', 'CSS', 0, '2026-11-26'),
   repo('PousadaSoleMar', 'Java', 0, '2026-11-20'),
   repo('TrabalhoRoberHotel', 'Java', 0, '2026-11-16'),
