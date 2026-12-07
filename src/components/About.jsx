@@ -5,6 +5,7 @@ import { useLang } from '../i18n/LangContext.jsx';
 export default function About({ repoCount }) {
   const { t } = useLang();
   const a = t.about;
+
   return (
     <section id="sobre">
       <div className="wrap">
@@ -32,9 +33,18 @@ export default function About({ repoCount }) {
 
         <Reveal className="tile" style={{ marginTop: 24 }}>
           <div className="stats">
-            <div className="stat"><div className="n grad">{repoCount}</div><div className="l">{a.stats[0]}</div></div>
-            <div className="stat"><div className="n">3+</div><div className="l">{a.stats[1]}</div></div>
-            <div className="stat"><div className="n">1</div><div className="l">{a.stats[2]}</div></div>
+            <div className="stat">
+              <div className="n grad">{repoCount}</div>
+              <div className="l">{a.stats[0]}</div>
+            </div>
+            <div className="stat">
+              <div className="n">3+</div>
+              <div className="l">{a.stats[1]}</div>
+            </div>
+            <div className="stat">
+              <div className="n">1</div>
+              <div className="l">{a.stats[2]}</div>
+            </div>
           </div>
         </Reveal>
       </div>

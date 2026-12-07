@@ -1,8 +1,5 @@
 import { useEffect, useRef } from 'react';
 
-// Um site sendo "montado" bloco a bloco dentro de uma janela de navegador.
-// Os blocos nascem em sequência, ficam um tempo e somem, em loop (só CSS).
-// A janela inclina levemente seguindo o mouse.
 const T = '7s';
 const d = s => ({ '--d': `${s}s`, '--T': T });
 
@@ -24,14 +21,17 @@ export default function BuildAnimation() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const r = el.getBoundingClientRect();
-        const nx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;  // -0.5..0.5
+        const nx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
         const ny = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
         win.style.setProperty('--ry', `${-8 + nx * 14}deg`);
         win.style.setProperty('--rx', `${10 - ny * 10}deg`);
       });
     };
     window.addEventListener('pointermove', onMove);
-    return () => { window.removeEventListener('pointermove', onMove); cancelAnimationFrame(frame); };
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -73,13 +73,20 @@ export default function BuildAnimation() {
         </div>
 
         <svg className="b-cursor" style={{ '--T': T }} viewBox="0 0 24 24">
-          <path d="M4 2l16 9.5-7 1.6-3.6 6.9z" fill="#F1E9D6" stroke="#06261D" strokeWidth="1.5" strokeLinejoin="round" />
+          <path
+            d="M4 2l16 9.5-7 1.6-3.6 6.9z"
+            fill="#F1E9D6"
+            stroke="#06261D"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
         </svg>
       </div>
 
       {CHIPS.map(([cls, label, color]) => (
         <span key={label} className={`chip-float ${cls}`}>
-          <i style={{ '--dot': color }} />{label}
+          <i style={{ '--dot': color }} />
+          {label}
         </span>
       ))}
     </div>

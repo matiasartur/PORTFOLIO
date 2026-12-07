@@ -4,6 +4,7 @@ import { useLang } from '../i18n/LangContext.jsx';
 
 export default function Stack() {
   const { t } = useLang();
+
   return (
     <section id="stack" style={{ background: 'var(--bg-2)' }}>
       <div className="wrap">
@@ -12,7 +13,10 @@ export default function Stack() {
         </Reveal>
         <Reveal className="stack-list">
           {STACK.map(([name, color]) => (
-            <span key={name} className="pill"><i style={{ background: color }} />{name}</span>
+            <span key={name} className="pill">
+              <i style={{ background: color }} />
+              {name}
+            </span>
           ))}
         </Reveal>
       </div>

@@ -2,7 +2,22 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Reveal from './Reveal.jsx';
 import { useLang } from '../i18n/LangContext.jsx';
 
-const INTERVAL = 3000; // 3 segundos em cada card
+const INTERVAL = 3000;
+
+function ArrowIcon({ path }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={path} />
+    </svg>
+  );
+}
 
 export default function Highlights() {
   const { t } = useLang();
@@ -12,9 +27,8 @@ export default function Highlights() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [inView, setInView] = useState(false);
-  const [cycle, setCycle] = useState(0); // reinicia a barrinha de progresso
+  const [cycle, setCycle] = useState(0);
 
-  // Rola só o carrossel (sem mexer na rolagem da página)
   const goTo = useCallback(i => {
     const track = trackRef.current;
     const card = track.children[i];
@@ -25,51 +39,68 @@ export default function Highlights() {
     setCycle(c => c + 1);
   }, []);
 
-  // Descobre qual card está no centro quando o usuário arrasta/rola
   useEffect(() => {
     const track = trackRef.current;
     let frame = 0;
     let settle = 0;
+
     const update = () => {
       const mid = track.scrollLeft + track.clientWidth / 2;
       let best = 0;
       let dist = Infinity;
-      [...track.children].forEach((c, i) => {
-        const dd = Math.abs(c.offsetLeft + c.clientWidth / 2 - mid);
-        if (dd < dist) { dist = dd; best = i; }
+      [...track.children].forEach((card, i) => {
+        const cardDist = Math.abs(card.offsetLeft + card.clientWidth / 2 - mid);
+        if (cardDist < dist) {
+          dist = cardDist;
+          best = i;
+        }
       });
       setActive(prev => (prev === best ? prev : best));
     };
+
     const onScroll = () => {
       cancelAnimationFrame(frame);
       clearTimeout(settle);
-      // só atualiza quando a rolagem para, para não "pular" cards durante a animação
-      settle = setTimeout(() => { frame = requestAnimationFrame(update); }, 120);
+      settle = setTimeout(() => {
+        frame = requestAnimationFrame(update);
+      }, 120);
     };
+
     track.addEventListener('scroll', onScroll, { passive: true });
-    return () => { track.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); clearTimeout(settle); };
+    return () => {
+      track.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+      clearTimeout(settle);
+    };
   }, []);
 
-  // Só roda quando a seção está visível na tela
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
+      threshold: 0.35,
+    });
     io.observe(sectionRef.current);
     return () => io.disconnect();
   }, []);
 
-  // Avança sozinho a cada 3 s (pausa com o mouse em cima)
   const paused = hovered || !inView;
+
   useEffect(() => {
     if (paused) return;
     const id = setTimeout(() => goTo((active + 1) % HIGHLIGHTS.length), INTERVAL);
     return () => clearTimeout(id);
   }, [active, cycle, paused, goTo]);
 
+  const goPrev = () => goTo((active - 1 + HIGHLIGHTS.length) % HIGHLIGHTS.length);
+  const goNext = () => goTo((active + 1) % HIGHLIGHTS.length);
+
   return (
     <section className="highlights" id="destaques" ref={sectionRef}>
       <div className="wrap">
-        <Reveal as="h2" className="section-head">{t.highlights.head}</Reveal>
+        <Reveal as="h2" className="section-head">
+          {t.highlights.head}
+        </Reveal>
       </div>
+
       <div
         className="hl-track"
         ref={trackRef}
@@ -87,13 +118,16 @@ export default function Highlights() {
           </article>
         ))}
       </div>
-      {/* Setas + pontinhos. As setas dão a volta (do último vai para o primeiro e vice-versa) */}
+
       <div className="hl-controls">
-        <button className="hl-arrow" aria-label={t.highlights.prev} onClick={() => goTo((active - 1 + HIGHLIGHTS.length) % HIGHLIGHTS.length)}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+        <button className="hl-arrow" aria-label={t.highlights.prev} onClick={goPrev}>
+          <ArrowIcon path="M15 5l-7 7 7 7" />
         </button>
 
-        <div className={`hl-dots ${paused ? 'paused' : ''}`} style={{ '--hl-ms': `${INTERVAL}ms` }}>
+        <div
+          className={`hl-dots ${paused ? 'paused' : ''}`}
+          style={{ '--hl-ms': `${INTERVAL}ms` }}
+        >
           {HIGHLIGHTS.map((h, i) => (
             <button
               key={h.big}
@@ -101,14 +135,13 @@ export default function Highlights() {
               aria-label={t.highlights.item(i + 1)}
               onClick={() => goTo(i)}
             >
-              {/* some durante a pausa e recomeça do zero quando volta a rodar */}
               {i === active && !paused && <span className="fill" key={`${active}-${cycle}`} />}
             </button>
           ))}
         </div>
 
-        <button className="hl-arrow" aria-label={t.highlights.next} onClick={() => goTo((active + 1) % HIGHLIGHTS.length)}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5l7 7-7 7" /></svg>
+        <button className="hl-arrow" aria-label={t.highlights.next} onClick={goNext}>
+          <ArrowIcon path="M9 5l7 7-7 7" />
         </button>
       </div>
     </section>

@@ -5,6 +5,7 @@ import { useLang } from '../i18n/LangContext.jsx';
 
 export default function Contact({ onHire }) {
   const { t } = useLang();
+
   return (
     <section className="contact" id="contato" style={{ background: 'var(--bg-2)' }}>
       <div className="wrap">
@@ -14,8 +15,12 @@ export default function Contact({ onHire }) {
           <ContactList />
         </Reveal>
         <Reveal className="ctas">
-          <button className="btn" onClick={onHire}>{t.nav.hire}</button>
-          <a className="btn ghost" href={MTS_URL} target="_blank" rel="noopener noreferrer">MTS Studio</a>
+          <button className="btn" onClick={onHire}>
+            {t.nav.hire}
+          </button>
+          <a className="btn ghost" href={MTS_URL} target="_blank" rel="noopener noreferrer">
+            MTS Studio
+          </a>
         </Reveal>
       </div>
     </section>

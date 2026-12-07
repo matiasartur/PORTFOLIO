@@ -2,24 +2,44 @@ import { useEffect, useRef, useState } from 'react';
 import { CONTACT } from '../data/profile.js';
 import { useLang } from '../i18n/LangContext.jsx';
 
-// Lista de contatos (reaproveitada na janela e na seção de contato)
+const EXTERNAL_LINK = { target: '_blank', rel: 'noopener noreferrer' };
+
 export function ContactList() {
   const { t } = useLang();
-  const wa = `${CONTACT.whatsapp}?text=${encodeURIComponent(t.contact.whatsappText)}`;
+  const whatsappLink = `${CONTACT.whatsapp}?text=${encodeURIComponent(t.contact.whatsappText)}`;
+
   const items = [
-    { icon: <PhoneIcon />, label: 'WhatsApp', value: t.contact.whatsapp, href: wa, external: true },
-    { icon: <MailIcon />, label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
-    { icon: <LinkedInIcon />, label: 'LinkedIn', value: 'Artur Matias', href: CONTACT.linkedin, external: true },
+    {
+      icon: <PhoneIcon />,
+      label: 'WhatsApp',
+      value: t.contact.whatsapp,
+      href: whatsappLink,
+      external: true,
+    },
+    {
+      icon: <MailIcon />,
+      label: 'Email',
+      value: CONTACT.email,
+      href: `mailto:${CONTACT.email}`,
+    },
+    {
+      icon: <LinkedInIcon />,
+      label: 'LinkedIn',
+      value: 'Artur Matias',
+      href: CONTACT.linkedin,
+      external: true,
+    },
   ];
+
   return (
     <ul className="contact-list">
-      {items.map(it => (
-        <li key={it.label}>
-          <a href={it.href} {...(it.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-            <span className="ci-icon">{it.icon}</span>
+      {items.map(item => (
+        <li key={item.label}>
+          <a href={item.href} {...(item.external ? EXTERNAL_LINK : {})}>
+            <span className="ci-icon">{item.icon}</span>
             <span className="ci-text">
-              <span className="ci-label">{it.label}</span>
-              <span className="ci-value">{it.value}</span>
+              <span className="ci-label">{item.label}</span>
+              <span className="ci-value">{item.value}</span>
             </span>
             <span className="ci-arrow">↗</span>
           </a>
@@ -29,7 +49,6 @@ export function ContactList() {
   );
 }
 
-// Janela que abre ao clicar em "Hire me"
 export default function ContactModal({ open, onClose }) {
   const { t } = useLang();
   const dialogRef = useRef(null);
@@ -41,15 +60,19 @@ export default function ContactModal({ open, onClose }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = `mailto:${CONTACT.email}`; // sem acesso à área de transferência: abre o e-mail
+      window.location.href = `mailto:${CONTACT.email}`;
     }
   };
 
   useEffect(() => {
-    const d = dialogRef.current;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
+    const dialog = dialogRef.current;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
   }, [open]);
+
+  const closeOnBackdropClick = e => {
+    if (e.target === dialogRef.current) onClose();
+  };
 
   return (
     <dialog
@@ -57,16 +80,20 @@ export default function ContactModal({ open, onClose }) {
       className="contact-modal"
       aria-labelledby="contact-title"
       onClose={onClose}
-      onClick={e => { if (e.target === dialogRef.current) onClose(); }} // clique fora fecha
+      onClick={closeOnBackdropClick}
     >
       <div className="cm-box">
-        <button className="cm-close" onClick={onClose} aria-label={t.contact.close}>×</button>
+        <button className="cm-close" onClick={onClose} aria-label={t.contact.close}>
+          ×
+        </button>
         <span className="cm-chip">{t.contact.chip}</span>
         <h3 id="contact-title">{t.contact.modalTitle}</h3>
         <p>{t.contact.modalSub}</p>
         <ContactList />
         <div className="cm-copy">
-          <button className="btn ghost sm" onClick={copyEmail}>{copied ? t.contact.copied : t.contact.copy}</button>
+          <button className="btn ghost sm" onClick={copyEmail}>
+            {copied ? t.contact.copied : t.contact.copy}
+          </button>
         </div>
       </div>
     </dialog>
@@ -80,13 +107,24 @@ function PhoneIcon() {
     </svg>
   );
 }
+
 function MailIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6 8.5 7 8.5-7" />
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+    >
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3.5 6 8.5 7 8.5-7" />
     </svg>
   );
 }
+
 function LinkedInIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
