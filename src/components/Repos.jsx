@@ -28,7 +28,7 @@ function RepoCard({ repo, featured }) {
   const r = t.repos;
   const extra = REPO_EXTRA[repo.name] || {};
   const desc = r.desc[repo.name] || repo.description || r.personal;
-  const demo = repo.homepage || extra.demo;
+  const demo = extra.demo || repo.homepage;
   const color = LANG_COLORS[repo.language] || '#6FBF9A';
 
   return (

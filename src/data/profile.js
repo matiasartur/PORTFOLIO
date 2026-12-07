@@ -45,9 +45,9 @@ export const REPO_EXTRA = {
   PORTFOLIO: { title: 'Portfólio' },
   TrabalhoRoberHotel: {},
   hotelRober: {},
-  'Conversor-Real-Dolar-Euro': {
+  Conversor: {
     title: 'Conversor Real Dólar Euro',
-    demo: 'https://matiasartur.github.io/Conversor-Real-Dolar-Euro/',
+    demo: 'https://matiasartur.github.io/Conversor/',
   },
   randomizador: { demo: 'https://matiasartur.github.io/randomizador/' },
   'easy-shopping': { demo: 'https://matiasartur.github.io/easy-shopping/' },
@@ -72,6 +72,6 @@ export const FALLBACK_REPOS = [
   repo('aniversario-alvaro', 'HTML', 0, '2026-06-10'),
   repo('Site-3d-MTSCODE', 'CSS', 1, '2026-04-17'),
   repo('randomizador', 'CSS', 0, '2026-04-17'),
-  repo('Conversor-Real-Dolar-Euro', 'JavaScript', 0, '2026-04-16'),
+  repo('Conversor', 'JavaScript', 0, '2026-04-16'),
   repo('easy-shopping', 'CSS', 0, '2026-04-15'),
 ];
