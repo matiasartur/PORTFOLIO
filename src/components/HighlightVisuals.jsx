@@ -10,14 +10,14 @@ function Browser() {
         <span className="v-url" />
       </div>
       <div className="v-page">
-        <div className="b b-nav" style={d(0.15)} />
-        <div className="b b-hero" style={d(0.35)} />
-        <div className="b-row">
-          <div className="b b-col" style={d(0.6)} />
-          <div className="b b-col" style={d(0.72)} />
-          <div className="b b-col" style={d(0.84)} />
+        <div className="v-block v-block-nav" style={d(0.15)} />
+        <div className="v-block v-block-hero" style={d(0.35)} />
+        <div className="v-block-row">
+          <div className="v-block v-block-col" style={d(0.6)} />
+          <div className="v-block v-block-col" style={d(0.72)} />
+          <div className="v-block v-block-col" style={d(0.84)} />
         </div>
-        <div className="b b-btn" style={d(1.1)} />
+        <div className="v-block v-block-btn" style={d(1.1)} />
       </div>
       <span className="v-spark" style={d(1.35)} />
     </div>
@@ -45,7 +45,7 @@ function Terminal() {
             {l.html}
           </div>
         ))}
-        <span className="caret" />
+        <span className="v-caret" />
       </div>
     </div>
   );

@@ -892,36 +892,36 @@ section {
   padding: 14px;
 }
 
-.v-page .b {
+.v-block {
   border-radius: 6px;
   background: rgba(237, 227, 204, .1);
 }
 
-.b-nav {
+.v-block-nav {
   height: 10px;
   width: 55%;
 }
 
-.b-hero {
+.v-block-hero {
   height: 58px;
-  background: linear-gradient(120deg, rgba(31, 111, 84, .85), rgba(90, 28, 28, .7)) !important;
+  background: linear-gradient(120deg, rgba(31, 111, 84, .85), rgba(90, 28, 28, .7));
 }
 
-.b-row {
+.v-block-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
-.b-col {
+.v-block-col {
   height: 40px;
 }
 
-.b-btn {
+.v-block-btn {
   height: 18px;
   width: 38%;
   justify-self: center;
-  background: var(--emerald-light) !important;
+  background: var(--emerald-light);
   opacity: .85;
 }
 
@@ -936,7 +936,7 @@ section {
   box-shadow: 0 0 18px 6px rgba(232, 220, 192, .45);
 }
 
-.hl-card.on .v-page .b {
+.hl-card.on .v-block {
   animation: hlPop .55s var(--d) cubic-bezier(.2, .9, .2, 1.2) both;
 }
 
@@ -978,8 +978,6 @@ section {
 
 .v-term .ln {
   white-space: pre;
-  overflow: hidden;
-  width: calc(var(--n) * 1ch + 4px);
 }
 
 .t-p {
@@ -994,7 +992,7 @@ section {
   color: var(--bordo-light);
 }
 
-.caret {
+.v-caret {
   display: block;
   width: 8px;
   height: 15px;
@@ -1008,7 +1006,7 @@ section {
 
 @keyframes hlType {
   from {
-    width: 0;
+    clip-path: inset(0 100% 0 0);
   }
 }
 
