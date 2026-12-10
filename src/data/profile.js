@@ -40,17 +40,29 @@ export const REPO_EXTRA = {
   MTS_Studio: { demo: 'https://mtsstudio.io/', featured: true },
   'Site-3d-MTSCODE': {
     title: 'Site 3D MTSCODE',
-    demo: 'https://matiasartur.github.io/Site-3d-MTSCODE/',
+    demo: 'https://mtscode1.netlify.app/',
   },
-  PousadaSoleMar: { title: 'Pousada Sol e Mar' },
-  PORTFOLIO: { title: 'Portfólio' },
+  PousadaSoleMar: {
+    title: 'Pousada Sol e Mar',
+    demo: 'https://projetopousadasolemar.netlify.app/',
+  },
+  PORTFOLIO: { title: 'Portfólio', demo: 'https://devmatiasartur.netlify.app/' },
   TrabalhoRoberHotel: {},
   hotelRober: {},
-  Conversor: { demo: 'https://matiasartur.github.io/Conversor/' },
-  randomizador: { demo: 'https://matiasartur.github.io/randomizador/' },
-  'easy-shopping': { demo: 'https://matiasartur.github.io/easy-shopping/' },
-  'aniversario-alvaro': { title: 'Aniversário Álvaro' },
-  'Vagas-TI': { title: 'Vagas TI', language: 'Python' },
+  Conversor: { demo: 'https://conversormatias.netlify.app/' },
+  randomizador: { demo: 'https://randomizadormts.netlify.app/' },
+  'easy-shopping': { demo: 'https://easyshoppingmts.netlify.app/' },
+  'aniversario-alvaro': {
+    title: 'Aniversário Álvaro',
+    demo: 'https://aniversarioalvaro.netlify.app/',
+  },
+  'Vagas-TI': {
+    title: 'Vagas TI',
+    language: 'Python',
+    demo: 'https://vagastimts.netlify.app/',
+  },
+  BEACHTENNIS: { demo: 'https://marebeach.netlify.app/' },
+  'RTX-5090': { demo: 'https://rtx5090cinematic.netlify.app/' },
 };
 
 export const HIDDEN_REPOS = new Set([GITHUB_USER]);
